@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Camera, Bus, Building2, Utensils, Award, School, Users, Shield, BookOpen, Layers } from 'lucide-react';
+import { Camera, Bus, Building2, Utensils, Award, School, Users, Shield, BookOpen, Layers, ExternalLink } from 'lucide-react';
 
 interface AuthenticImageProps {
   src?: string;
@@ -73,6 +73,54 @@ export const AuthenticImage: React.FC<AuthenticImageProps> = ({
     return <School className="w-10 h-10 text-sky-400 mb-2" strokeWidth={1.5} />;
   };
 
+  const isFacebookWebpage = (url?: string): boolean => {
+    if (!url) return false;
+    return (
+      url.includes('facebook.com') &&
+      (url.includes('/photo') || url.includes('/posts') || url.includes('/permalink'))
+    );
+  };
+
+  // If the URL is a Facebook webpage link (such as the bakery photo page), render an intentional facility card with link
+  if (isFacebookWebpage(src)) {
+    return (
+      <div
+        onClick={onExpand}
+        className={`relative overflow-hidden select-none bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white flex flex-col items-center justify-center p-6 text-center border border-sky-900/50 rounded-xl group transition-all duration-300 hover:border-sky-500/50 hover:shadow-lg ${ratioClasses[aspectRatio]} ${className}`}
+      >
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0284c710_1px,transparent_1px),linear-gradient(to_bottom,#0284c710_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+        <div className="absolute w-36 h-36 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col items-center max-w-sm px-4 space-y-2">
+          {getIcon()}
+          
+          <p className="font-mono text-xs sm:text-sm font-bold tracking-wider text-amber-300 uppercase drop-shadow-sm">
+            {formattedLabel}
+          </p>
+          
+          <p className="text-[12px] text-slate-200 font-medium max-w-[280px]">
+            {alt}
+          </p>
+
+          <a
+            href={src}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-1.5 rounded-lg transition-colors shadow-sm mt-1 cursor-pointer"
+          >
+            <span>View Photo on Facebook</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="absolute bottom-2.5 right-3 text-[10px] text-slate-400 font-mono tracking-wider">
+          {category}
+        </div>
+      </div>
+    );
+  }
+
   const hasValidImage = src && src.trim() !== '' && !imageError;
 
   if (hasValidImage) {
@@ -84,6 +132,7 @@ export const AuthenticImage: React.FC<AuthenticImageProps> = ({
         <img
           src={src}
           alt={alt}
+          referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setImageError(true)}

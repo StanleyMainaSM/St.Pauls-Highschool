@@ -32,6 +32,8 @@ export const GallerySection: React.FC = () => {
         return schoolAssets.laboratories.path;
       case 'g-sports':
         return schoolAssets.sports.path;
+      case 'g-students':
+        return schoolAssets.students.path;
       default:
         return '';
     }

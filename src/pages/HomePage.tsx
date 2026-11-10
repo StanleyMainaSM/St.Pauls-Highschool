@@ -43,14 +43,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
       <section className="py-20 lg:py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left: Authentic Compound Image & Caption */}
+            {/* Left: Authentic School Gate Image & Caption */}
             <div className="lg:col-span-5 space-y-4">
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-900">
                 <AuthenticImage
                   src={schoolAssets.gate.path}
-                  alt="St. Paul's High School Kevote Main Gate"
+                  alt="St. Paul's High School Kevote Main Entrance Gate"
                   label={schoolAssets.gate.placeholderText}
-                  category="Campus Entrance"
+                  category="Campus Gate"
                   aspectRatio="video"
                 />
               </div>

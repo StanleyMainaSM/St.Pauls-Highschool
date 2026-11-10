@@ -25,6 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onAdmissions, onContact }
           <img
             src={schoolAssets.compound.path}
             alt="St. Paul's High School Kevote Compound"
+            referrerPolicy="no-referrer"
             onError={() => setHeroBgError(true)}
             className="w-full h-full object-cover object-center scale-105 animate-in fade-in duration-1000"
           />

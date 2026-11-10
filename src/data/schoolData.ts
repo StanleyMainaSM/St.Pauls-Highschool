@@ -422,6 +422,14 @@ export const galleryList: GalleryItem[] = [
     imagePlaceholderLabel: "AUTHENTIC SCHOOL SPORTS GROUNDS",
     src: schoolAssets.sports.path,
     caption: "Playing fields for rugby, football, handball, volleyball, and athletics."
+  },
+  {
+    id: "g-students",
+    title: "Students & Brotherhood Community",
+    category: "SCHOOL LIFE",
+    imagePlaceholderLabel: "AUTHENTIC ST. PAUL'S STUDENTS PHOTO",
+    src: schoolAssets.students.path,
+    caption: "Active students and brotherhood formation at St. Paul's Kevote."
   }
 ];
 

@@ -33,6 +33,7 @@ export const SchoolLogo: React.FC<SchoolLogoProps> = ({
         <img
           src={customLogoPath}
           alt="St. Paul's High School – Kevote Official Logo"
+          referrerPolicy="no-referrer"
           onError={() => setLogoError(true)}
           className={`${dim.container} object-contain transition-transform hover:scale-105`}
         />
