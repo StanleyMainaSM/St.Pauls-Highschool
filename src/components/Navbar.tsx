@@ -4,11 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { schoolInfo } from '../data/schoolData';
 import { SchoolLogo } from './SchoolLogo';
 
-interface NavbarProps {
-  onOpenAdmissionsModal?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmissionsModal }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -31,11 +27,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmissionsModal }) => {
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/academics', label: 'Academics' },
-    { path: '/admissions', label: 'Admissions' },
-    { path: '/school-life', label: 'School Life' },
-    { path: '/news', label: 'News & Events' },
-    { path: '/gallery', label: 'Gallery' },
-    { path: '/alumni', label: 'Alumni' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -150,16 +141,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmissionsModal }) => {
             })}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden sm:flex items-center gap-3">
-            <Link
-              to="/admissions"
-              className="px-4 py-2 text-xs font-bold tracking-wider uppercase text-slate-900 bg-gradient-to-r from-sky-400 to-sky-300 hover:from-sky-300 hover:to-sky-200 rounded-lg shadow-sm shadow-sky-500/20 transition-all hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 active:scale-95 inline-block text-center"
-            >
-              Admissions 2026
-            </Link>
-          </div>
-
           {/* Mobile Menu Hamburger */}
           <div className="flex items-center gap-2 xl:hidden">
             <Link
@@ -215,21 +196,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmissionsModal }) => {
               })}
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex flex-col gap-2">
-              <Link
-                to="/admissions"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 text-center text-sm font-bold uppercase tracking-wider text-slate-900 bg-sky-400 hover:bg-sky-300 rounded-lg shadow-md block"
-              >
-                Join St. Paul's Kevote (Admissions)
-              </Link>
-
-              <div className="flex justify-between items-center pt-2 text-xs text-slate-400 px-1">
-                <a href={`tel:${schoolInfo.phoneRaw}`} className="text-sky-300 underline">
-                  Call: {schoolInfo.phone}
-                </a>
-                <span>Embu County</span>
-              </div>
+            <div className="pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400 px-1">
+              <a href={`tel:${schoolInfo.phoneRaw}`} className="text-sky-300 underline">
+                Call: {schoolInfo.phone}
+              </a>
+              <span>Embu County</span>
             </div>
           </div>
         </div>
