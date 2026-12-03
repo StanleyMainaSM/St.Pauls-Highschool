@@ -2,7 +2,7 @@ import React from 'react';
 import { PageBanner } from '../components/PageBanner';
 import { AcademicsSection } from '../components/AcademicsSection';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BookCheck, Shield } from 'lucide-react';
+import { Award } from 'lucide-react';
 
 export const AcademicsPage: React.FC = () => {
   return (
@@ -34,12 +34,6 @@ export const AcademicsPage: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-              <Link
-                to="/admissions"
-                className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-sky-400 hover:bg-sky-300 text-slate-900 text-center transition-all shadow-md"
-              >
-                Join St. Paul's Kevote
-              </Link>
               <Link
                 to="/contact"
                 className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-center transition-all"
