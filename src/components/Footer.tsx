@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Globe, Facebook } from 'lucide-react';
+import { Phone, Mail, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { schoolInfo } from '../data/schoolData';
 import { SchoolLogo } from './SchoolLogo';
@@ -100,31 +100,6 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-mono">
-                    Postal Address & Location
-                  </span>
-                  <p className="text-white">
-                    {schoolInfo.postalAddress}
-                  </p>
-                  <p className="text-slate-400">
-                    Kevote, Runyenjes / Embu West Sub-County, Embu County, Kenya
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Globe className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-mono">
-                    Website
-                  </span>
-                  <span className="text-sky-300 font-mono">
-                    {schoolInfo.website}
-                  </span>
-                </div>
               </div>
             </div>
 
