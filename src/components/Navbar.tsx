@@ -143,12 +143,6 @@ export const Navbar: React.FC = () => {
 
           {/* Mobile Menu Hamburger */}
           <div className="flex items-center gap-2 xl:hidden">
-            <Link
-              to="/admissions"
-              className="sm:hidden px-2.5 py-1.5 text-[11px] font-bold uppercase text-slate-900 bg-sky-400 rounded-md"
-            >
-              Apply
-            </Link>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
