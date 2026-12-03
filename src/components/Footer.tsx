@@ -101,7 +101,6 @@ export const Footer: React.FC = () => {
               </div>
 
               </div>
-            </div>
 
             {/* Ministry & Sponsor Note */}
             <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
