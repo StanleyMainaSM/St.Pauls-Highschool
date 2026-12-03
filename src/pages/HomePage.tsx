@@ -392,9 +392,7 @@ export const HomePage: React.FC = () => {
               <div className="space-y-1">
                 <h4 className="text-xs font-bold uppercase text-slate-400 font-mono">Campus Location</h4>
                 <p className="text-sm font-bold text-slate-900">Kevote, Embu County</p>
-                <Link to="/contact" className="text-[11px] text-sky-600 font-semibold hover:underline block">
-                  View Directions & Map →
-                </Link>
+                <span className="text-[11px] text-slate-500 block">Kevote, Embu County, Kenya</span>
               </div>
             </div>
           </div>
