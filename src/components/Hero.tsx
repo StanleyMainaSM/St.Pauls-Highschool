@@ -7,11 +7,10 @@ import { schoolAssets } from '../data/schoolAssets';
 
 interface HeroProps {
   onExplore: () => void;
-  onAdmissions: () => void;
   onContact: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExplore, onAdmissions, onContact }) => {
+export const Hero: React.FC<HeroProps> = ({ onExplore, onContact }) => {
   const [heroBgError, setHeroBgError] = useState(false);
 
   return (
@@ -88,13 +87,6 @@ export const Hero: React.FC<HeroProps> = ({ onExplore, onAdmissions, onContact }
               >
                 <span>Explore Our School</span>
                 <ChevronRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={onAdmissions}
-                className="px-6 py-3.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm tracking-wider uppercase border border-slate-700 hover:border-sky-400 transition-all shadow-sm hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-sky-400"
-              >
-                Admissions Guide
               </button>
 
               <button
