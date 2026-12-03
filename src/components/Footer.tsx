@@ -55,11 +55,6 @@ export const Footer: React.FC = () => {
                 { path: '/', label: 'Home Page' },
                 { path: '/about', label: 'About Kevote' },
                 { path: '/academics', label: 'Academics & Senior School' },
-                { path: '/admissions', label: 'Admissions & Requirements' },
-                { path: '/school-life', label: 'School Life & Boarding' },
-                { path: '/news', label: 'News & Announcements' },
-                { path: '/gallery', label: 'Photo Gallery' },
-                { path: '/alumni', label: 'Alumni Network' },
                 { path: '/contact', label: 'Contact Administration' }
               ].map((link) => (
                 <li key={link.path}>
@@ -156,9 +151,6 @@ export const Footer: React.FC = () => {
             </Link>
             <Link to="/academics" className="hover:text-sky-300 transition-colors">
               Academics
-            </Link>
-            <Link to="/admissions" className="hover:text-sky-300 transition-colors">
-              Admissions
             </Link>
             <Link to="/contact" className="hover:text-sky-300 transition-colors">
               Contact
