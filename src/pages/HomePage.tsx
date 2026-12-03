@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { AuthenticImage } from '../components/AuthenticImage';
-import { schoolInfo, newsArticles, galleryList } from '../data/schoolData';
+import { schoolInfo } from '../data/schoolData';
 import { schoolAssets } from '../data/schoolAssets';
 import { 
   ArrowRight, 
@@ -23,11 +23,7 @@ import {
   Utensils
 } from 'lucide-react';
 
-interface HomePageProps {
-  onOpenAdmissionsModal: () => void;
-}
-
-export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => {
+export const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
@@ -35,7 +31,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
       {/* 1. Hero Section */}
       <Hero
         onExplore={() => navigate('/about')}
-        onAdmissions={() => navigate('/admissions')}
         onContact={() => navigate('/contact')}
       />
 
@@ -278,13 +273,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
                 A Fully Self-Contained Boarding Community
               </h2>
             </div>
-            <Link
-              to="/school-life"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 hover:text-sky-900"
-            >
-              <span>Explore All Facilities</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -310,10 +298,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
                     Reliable student transport for academic field trips, sports tournaments, music festivals, and provincial contests.
                   </p>
                 </div>
-                <Link to="/school-life" className="text-xs font-bold text-sky-600 group-hover:text-sky-800 flex items-center gap-1">
-                  <span>Learn more</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </div>
 
@@ -339,10 +323,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
                     Fresh, hygienic bread baked on campus daily to fuel active minds and growing young men throughout the school term.
                   </p>
                 </div>
-                <Link to="/school-life" className="text-xs font-bold text-sky-600 group-hover:text-sky-800 flex items-center gap-1">
-                  <span>Learn more</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </div>
 
@@ -368,132 +348,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenAdmissionsModal }) => 
                     Comfortable, well-supervised dormitories managed by resident housemasters ensuring safe, disciplined student welfare.
                   </p>
                 </div>
-                <Link to="/school-life" className="text-xs font-bold text-sky-600 group-hover:text-sky-800 flex items-center gap-1">
-                  <span>Learn more</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Admissions 2026 CTA Banner */}
-      <section className="py-16 bg-gradient-to-r from-sky-900 via-slate-900 to-sky-950 text-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-slate-900/90 border border-sky-500/30 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-xs font-mono text-sky-300 uppercase">
-                <Award className="w-3.5 h-3.5" />
-                <span>Admissions 2026 Now Open</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-white tracking-tight">
-                Secure Your Son's Place in the Kevote Brotherhood
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                We accept prospective learners for Form One intake and Senior School Grade 10 CBC pathways. Review official Ministry of Education admission criteria and essential student items.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-              <Link
-                to="/admissions"
-                className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-sky-400 hover:bg-sky-300 text-slate-900 text-center transition-all shadow-md"
-              >
-                View Requirements & Fees
-              </Link>
-              <button
-                onClick={onOpenAdmissionsModal}
-                className="px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-center transition-all"
-              >
-                Submit Online Enquiry
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Latest News & Announcements Teaser */}
-      <section className="py-20 bg-slate-50 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-sky-700 bg-sky-100 px-3 py-1 rounded">
-                Stay Updated
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 tracking-tight mt-2">
-                Latest News & Campus Events
-              </h2>
-            </div>
-            <Link
-              to="/news"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 hover:text-sky-900"
-            >
-              <span>View All News & Events</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {newsArticles.slice(0, 3).map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col group"
-              >
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                      <span className="bg-sky-50 text-sky-700 font-semibold px-2 py-0.5 rounded">
-                        {item.category}
-                      </span>
-                      <span>{item.date}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                      {item.excerpt}
-                    </p>
-                  </div>
-
-                  <Link
-                    to="/news"
-                    className="text-xs font-bold text-sky-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Read Full Notice</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Alumni & Community Connection Banner */}
-      <section className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-10 rounded-2xl bg-slate-900 text-white flex flex-col lg:flex-row items-center justify-between gap-6 border border-slate-800">
-            <div className="space-y-2 max-w-xl">
-              <span className="text-[11px] font-mono text-amber-400 uppercase tracking-widest block">
-                The Kevote Old Boys Brotherhood
-              </span>
-              <h3 className="text-2xl font-display font-bold">
-                Are You an Alumnus of St. Paul's Kevote?
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Reconnect with fellow Kevotians, mentor current candidates, and contribute to the enduring legacy of your alma mater.
-              </p>
-            </div>
-            <Link
-              to="/alumni"
-              className="px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-400 hover:bg-amber-300 text-slate-900 transition-all shrink-0"
-            >
-              Join the Alumni Network
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* 9. Contact & Location Quick Summary */}
       <section className="py-16 bg-slate-100">
